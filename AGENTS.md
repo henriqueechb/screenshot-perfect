@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep mock marketplace data, typed order/cart rules and demo state in `src/features/aerofood`; separate these from views so future integrations can replace data services without rewriting presentation.
+- Use a shared root provider and shell with individual TanStack content routes, so every screen has typed navigation and its own metadata.
+- Persist first-stage demo state only in sessionStorage after hydration; this is a tab-scoped simulation, not authentication or a backend.
+- Keep currency calculations and authorized pickup validation in pure functions with concrete rule tests; external drone operations must remain outside this application.

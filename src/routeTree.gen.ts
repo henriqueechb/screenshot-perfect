@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as GestaoRouteImport } from './routes/gestao'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PedidosRouteImport } from './routes/pedidos'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PontosDeRetiradaRouteImport } from './routes/pontos-de-retirada'
+import { Route as RestaurantesRouteImport } from './routes/restaurantes'
+import { Route as PedidoOrderIdRouteImport } from './routes/pedido.$orderId'
+import { Route as ProdutoProductIdRouteImport } from './routes/produto.$productId'
+import { Route as RestaurantesRestaurantIdRouteImport } from './routes/restaurantes_.$restaurantId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrinhoRoute = CarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestaoRoute = GestaoRouteImport.update({
+  id: '/gestao',
+  path: '/gestao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PedidosRoute = PedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PontosDeRetiradaRoute = PontosDeRetiradaRouteImport.update({
+  id: '/pontos-de-retirada',
+  path: '/pontos-de-retirada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantesRoute = RestaurantesRouteImport.update({
+  id: '/restaurantes',
+  path: '/restaurantes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PedidoOrderIdRoute = PedidoOrderIdRouteImport.update({
+  id: '/pedido/$orderId',
+  path: '/pedido/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoProductIdRoute = ProdutoProductIdRouteImport.update({
+  id: '/produto/$productId',
+  path: '/produto/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantesRestaurantIdRoute =
+  RestaurantesRestaurantIdRouteImport.update({
+    id: '/restaurantes_/$restaurantId',
+    path: '/restaurantes/$restaurantId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/gestao': typeof GestaoRoute
+  '/login': typeof LoginRoute
+  '/pedidos': typeof PedidosRoute
+  '/perfil': typeof PerfilRoute
+  '/pontos-de-retirada': typeof PontosDeRetiradaRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/pedido/$orderId': typeof PedidoOrderIdRoute
+  '/produto/$productId': typeof ProdutoProductIdRoute
+  '/restaurantes/$restaurantId': typeof RestaurantesRestaurantIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/gestao': typeof GestaoRoute
+  '/login': typeof LoginRoute
+  '/pedidos': typeof PedidosRoute
+  '/perfil': typeof PerfilRoute
+  '/pontos-de-retirada': typeof PontosDeRetiradaRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/pedido/$orderId': typeof PedidoOrderIdRoute
+  '/produto/$productId': typeof ProdutoProductIdRoute
+  '/restaurantes/$restaurantId': typeof RestaurantesRestaurantIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/gestao': typeof GestaoRoute
+  '/login': typeof LoginRoute
+  '/pedidos': typeof PedidosRoute
+  '/perfil': typeof PerfilRoute
+  '/pontos-de-retirada': typeof PontosDeRetiradaRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/pedido/$orderId': typeof PedidoOrderIdRoute
+  '/produto/$productId': typeof ProdutoProductIdRoute
+  '/restaurantes_/$restaurantId': typeof RestaurantesRestaurantIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cadastro'
+    | '/carrinho'
+    | '/checkout'
+    | '/gestao'
+    | '/login'
+    | '/pedidos'
+    | '/perfil'
+    | '/pontos-de-retirada'
+    | '/restaurantes'
+    | '/pedido/$orderId'
+    | '/produto/$productId'
+    | '/restaurantes/$restaurantId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cadastro'
+    | '/carrinho'
+    | '/checkout'
+    | '/gestao'
+    | '/login'
+    | '/pedidos'
+    | '/perfil'
+    | '/pontos-de-retirada'
+    | '/restaurantes'
+    | '/pedido/$orderId'
+    | '/produto/$productId'
+    | '/restaurantes/$restaurantId'
+  id:
+    | '__root__'
+    | '/'
+    | '/cadastro'
+    | '/carrinho'
+    | '/checkout'
+    | '/gestao'
+    | '/login'
+    | '/pedidos'
+    | '/perfil'
+    | '/pontos-de-retirada'
+    | '/restaurantes'
+    | '/pedido/$orderId'
+    | '/produto/$productId'
+    | '/restaurantes_/$restaurantId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CadastroRoute: typeof CadastroRoute
+  CarrinhoRoute: typeof CarrinhoRoute
+  CheckoutRoute: typeof CheckoutRoute
+  GestaoRoute: typeof GestaoRoute
+  LoginRoute: typeof LoginRoute
+  PedidosRoute: typeof PedidosRoute
+  PerfilRoute: typeof PerfilRoute
+  PontosDeRetiradaRoute: typeof PontosDeRetiradaRoute
+  RestaurantesRoute: typeof RestaurantesRoute
+  PedidoOrderIdRoute: typeof PedidoOrderIdRoute
+  ProdutoProductIdRoute: typeof ProdutoProductIdRoute
+  RestaurantesRestaurantIdRoute: typeof RestaurantesRestaurantIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrinho': {
+      id: '/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof CarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gestao': {
+      id: '/gestao'
+      path: '/gestao'
+      fullPath: '/gestao'
+      preLoaderRoute: typeof GestaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pedidos': {
+      id: '/pedidos'
+      path: '/pedidos'
+      fullPath: '/pedidos'
+      preLoaderRoute: typeof PedidosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pontos-de-retirada': {
+      id: '/pontos-de-retirada'
+      path: '/pontos-de-retirada'
+      fullPath: '/pontos-de-retirada'
+      preLoaderRoute: typeof PontosDeRetiradaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurantes': {
+      id: '/restaurantes'
+      path: '/restaurantes'
+      fullPath: '/restaurantes'
+      preLoaderRoute: typeof RestaurantesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pedido/$orderId': {
+      id: '/pedido/$orderId'
+      path: '/pedido/$orderId'
+      fullPath: '/pedido/$orderId'
+      preLoaderRoute: typeof PedidoOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$productId': {
+      id: '/produto/$productId'
+      path: '/produto/$productId'
+      fullPath: '/produto/$productId'
+      preLoaderRoute: typeof ProdutoProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurantes_/$restaurantId': {
+      id: '/restaurantes_/$restaurantId'
+      path: '/restaurantes/$restaurantId'
+      fullPath: '/restaurantes/$restaurantId'
+      preLoaderRoute: typeof RestaurantesRestaurantIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CadastroRoute: CadastroRoute,
+  CarrinhoRoute: CarrinhoRoute,
+  CheckoutRoute: CheckoutRoute,
+  GestaoRoute: GestaoRoute,
+  LoginRoute: LoginRoute,
+  PedidosRoute: PedidosRoute,
+  PerfilRoute: PerfilRoute,
+  PontosDeRetiradaRoute: PontosDeRetiradaRoute,
+  RestaurantesRoute: RestaurantesRoute,
+  PedidoOrderIdRoute: PedidoOrderIdRoute,
+  ProdutoProductIdRoute: ProdutoProductIdRoute,
+  RestaurantesRestaurantIdRoute: RestaurantesRestaurantIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
