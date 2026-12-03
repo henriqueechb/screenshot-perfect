@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -24,6 +24,8 @@ import { toast } from "sonner";
 import { restaurants, products, categories, pickupPoints, brl } from "./data";
 import { useAero } from "./store";
 import { cartTotals } from "./cart";
+import { buildAgentOrder, customerStatus, type AgentProgress } from "./agent";
+import { readAgentStatus, sendOrderToAgent } from "./agent.functions";
 import {
   Back,
   Brand,
@@ -550,6 +552,18 @@ export function CheckoutPage() {
               const order = placeOrder(note);
               if (order) {
                 toast.success("Pedido demonstrativo criado!");
+                const restaurant = restaurants.find((r) => r.id === order.restaurantId);
+                const pickup = pickupPoints.find((p) => p.id === order.pickupId);
+                if (restaurant && pickup)
+                  void sendOrderToAgent({
+                    data: buildAgentOrder(order, restaurant, pickup, user?.name),
+                  }).then((result) => {
+                    if (result.ok) toast.success("Pedido enviado ao agente AeroFood");
+                    else if (result.reason !== "disabled")
+                      toast.error("O agente AeroFood não recebeu o pedido", {
+                        description: result.message,
+                      });
+                  });
                 void navigate({ to: "/pedido/$orderId", params: { orderId: order.id } });
               }
             }}
@@ -796,9 +810,36 @@ export function OrdersPage() {
     </main>
   );
 }
+function useAgentProgress(orderId: string | undefined) {
+  const { updateStatus, orders } = useAero();
+  const [progress, setProgress] = useState<AgentProgress | null>(null);
+  const current = orders.find((o) => o.id === orderId)?.status;
+  useEffect(() => {
+    if (!orderId) return;
+    let stopped = false;
+    const poll = async () => {
+      const result = await readAgentStatus({ data: { externalId: orderId } }).catch(() => null);
+      if (stopped || !result?.ok || !result.order) return;
+      setProgress(result.order);
+    };
+    void poll();
+    const timer = setInterval(() => void poll(), 5000);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [orderId]);
+  useEffect(() => {
+    if (!orderId || !progress || current === "Concluído") return;
+    const next = customerStatus(progress);
+    if (next !== current) updateStatus(orderId, next);
+  }, [orderId, progress, current, updateStatus]);
+  return progress;
+}
 export function TrackingPage({ id }: { id: string }) {
   const { orders, user } = useAero();
   const order = orders.find((o) => o.id === id && o.customerId === user?.id);
+  const agent = useAgentProgress(order?.id);
   if (!order)
     return (
       <main className="container-aero page">
@@ -833,6 +874,17 @@ export function TrackingPage({ id }: { id: string }) {
           Pedido demonstrativo. Nenhum drone está em voo. As etapas podem ser alteradas manualmente
           na área de gestão; a simulação 3D será integrada futuramente.
         </DemoNote>
+        {agent && (
+          <div className="checkout-section">
+            <h2>Agente AeroFood</h2>
+            <p>
+              <strong>{agent.paused ? "Entrega impactada" : agent.label}</strong>
+              <br />
+              Pedido {agent.orderId} na central de drones
+              {agent.drone ? ` · drone ${agent.drone}` : ""}
+            </p>
+          </div>
+        )}
         <div className="timeline">
           {[
             {

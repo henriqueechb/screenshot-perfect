@@ -37,3 +37,4 @@ use the editor.
 - Use a shared root provider and shell with individual TanStack content routes, so every screen has typed navigation and its own metadata.
 - Persist first-stage demo state only in sessionStorage after hydration; this is a tab-scoped simulation, not authentication or a backend.
 - Keep currency calculations and authorized pickup validation in pure functions with concrete rule tests; external drone operations must remain outside this application.
+- Send placed orders to the AeroFood agent and read their progress only through the server functions in `src/features/aerofood/agent.functions.ts`; the agent URL and key stay in server environment variables, never in browser code.
