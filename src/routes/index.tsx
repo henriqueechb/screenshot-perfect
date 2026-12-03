@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/features/aerofood/home";
 import { images } from "@/features/aerofood/data";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const heroSocialImage = `https://aerofood-delivery.vercel.app${images.hero}`;
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -20,8 +19,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: images.hero },
-      { name: "twitter:image", content: images.hero },
+      { property: "og:image", content: heroSocialImage },
+      { name: "twitter:image", content: heroSocialImage },
     ],
   }),
   component: HomePage,

@@ -17,8 +17,14 @@ export const Route = createFileRoute("/produto/$productId")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(product?.image
           ? [
-              { property: "og:image", content: product.image },
-              { name: "twitter:image", content: product.image },
+              {
+                property: "og:image",
+                content: `https://aerofood-delivery.vercel.app${product.image}`,
+              },
+              {
+                name: "twitter:image",
+                content: `https://aerofood-delivery.vercel.app${product.image}`,
+              },
             ]
           : []),
       ],

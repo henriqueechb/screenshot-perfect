@@ -1,18 +1,11 @@
-import burgerAsset from "@/assets/burger.asset.json";
-import pizzaAsset from "@/assets/pizza.asset.json";
-import sushiAsset from "@/assets/sushi.asset.json";
-import regionalAsset from "@/assets/regional.asset.json";
-import pokeAsset from "@/assets/poke.asset.json";
-import dessertAsset from "@/assets/dessert.asset.json";
-import heroAsset from "@/assets/hero.asset.json";
 export const images = {
-  burger: burgerAsset.url,
-  pizza: pizzaAsset.url,
-  sushi: sushiAsset.url,
-  regional: regionalAsset.url,
-  poke: pokeAsset.url,
-  dessert: dessertAsset.url,
-  hero: heroAsset.url,
+  burger: "/images/aerofood-burger.webp",
+  pizza: "/images/aerofood-pizza.webp",
+  sushi: "/images/aerofood-sushi.webp",
+  regional: "/images/aerofood-regional.webp",
+  poke: "/images/aerofood-poke.webp",
+  dessert: "/images/aerofood-dessert.webp",
+  hero: "/images/aerofood-recife-drone.png",
 };
 export const brl = (value: number) =>
   value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

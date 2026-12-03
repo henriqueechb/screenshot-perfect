@@ -7,3 +7,4 @@
 - [x] Pontos autorizados, checkout e pedido demonstrativo.
 - [x] Login/cadastro demonstrativos, perfil, histórico e gestão.
 - [x] Testes das regras e verificação desktop/celular, incluindo pedido completo.
+- [x] Corrigir e validar o carregamento das imagens originais na publicação da Vercel.
